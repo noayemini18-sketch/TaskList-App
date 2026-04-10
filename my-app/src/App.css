@@ -1,11 +1,20 @@
 /* src/App.css */
 
 /* רקע כללי */
+
+
 body {
   background: linear-gradient(135deg, #ffe6f0, #fff0f6);  /* אחראי על הרקע הורוד המושלם */
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* אחראי על הפונט של האתר */
   margin: 0;
-  padding: 20px; /* נותן רווח פנימי */
+  padding: 0; /* הורדתי padding כדי למנוע קווים בצדדים */
+}
+
+/* עוטף כללי לתוכן כדי שלא ימרח לצדדים */
+.app-container {
+  width: 100%;
+  margin: 0;
+  padding: 10px;
 }
 
 /* כותרת TASK LIST */
@@ -19,19 +28,27 @@ body {
 
 /* כרטיס משימה */
 .task-item {
-  border: none;
-  border-radius: 25px; /* פינות מעוגלות */
-  padding: 20px; /* רווח פנימי */
-  margin-bottom: 15px; /* רווח בין המשימות */
-  background: linear-gradient(135deg, #ffd6e7, #ffeef5); 
-  box-shadow: 0 8px 20px rgba(0,0,0,0.1); /* צל */
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  width: 100%;               /* חשוב מאוד */
+  display: flex;             /* מסדר בשורה */
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 15px;
+  margin-bottom: 15px;
+
+  border-radius: 25px;
+  background: linear-gradient(135deg, #ffd6e7, #ffeef5);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+}
+
+.task-item > div {
+  flex: 1; /* נותן לטקסט מקום */
 }
 
 /* ריחוף */
-.task-item:hover { /* ריחוף כשהעכברנוגע במשימה */
+.task-item:hover { /* ריחוף כשהעכבר נוגע במשימה */
   transform: translateY(-5px) scale(1.01);
-  box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+  box-shadow: 0 8px 18px rgba(0,0,0,0.12);
 }
 
 /* כותרת המשימה */
@@ -92,39 +109,33 @@ body {
   border: none;
   background: transparent;
   cursor: pointer;
-  transition: transform 0.2s ease;
 }
 
 /* כפתור עריכה */
 .edit-btn {
-  cursor: pointer;
-  font-size: 18px;
-  padding: 8px 12px;
-  border-radius: 10px;
-  border: 1px solid #d6336c;
+  font-size: 16px; 
+  padding: 5px 8px; 
+  border: none;
   background: #ffe6f0;
-  color: #d6336c;
+  border-radius: 10px;
+  cursor: pointer;
   transition: 0.2s;
 }
 
-/* שדות טקסט חדשים ✨ */
-
-/* שדות טקסט  */
+/* שדות טקסט */
 input, textarea {
-  width: 100%; /* שיתפוס את כל הרוחב */
-  padding: 10px 14px; /* רווח פנימי */
+  width: 100%;
+  padding: 10px 14px;
   margin-bottom: 10px;
 
-  border-radius: 15px; /* פינות מעוגלות */
-  border: 1px solid #ffc2d1; /* גבול עדין ורוד */
+  border-radius: 15px;
+  border: 1px solid #ffc2d1;
 
-  background: #fff0f6; /* ורוד בהיר */
+  background: #fff0f6;
   color: #a61d5d;
 
   font-size: 14px;
-  outline: none; /* מוריד מסגרת כחולה מכוערת */
-
-  transition: all 0.2s ease;
+  outline: none;
 }
 
 /* אפקט כשנכנסים לשדה */
@@ -134,13 +145,13 @@ input:focus, textarea:focus {
   background: #ffe6f0;
 }
 
-/* Placeholder (טקסט אפור בתוך השדה) */
+/* Placeholder */
 input::placeholder,
 textarea::placeholder {
   color: #d98ca3;
 }
 
-/* קונטיינר לטופס (הוספה / עריכה) */
+/* קונטיינר לטופס */
 .form-container {
   background: #ffffffaa;
   backdrop-filter: blur(10px);
@@ -148,97 +159,104 @@ textarea::placeholder {
   border-radius: 20px;
   margin-bottom: 20px;
 
-  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
 }
 
-/* ======================= */
-/* שדה בצורת לב 💘 */
-/* ======================= */
-
-.heart-input {
-  width: 200px; /* רוחב הלב */
-  height: 180px; /* גובה הלב */
-  padding: 20px; /* רווח פנימי */
-  
-  border: none; /* בלי מסגרת */
-  outline: none; /* בלי מסגרת כחולה */
-
-  background: #ffe6f0; /* רקע ורוד עדין */
-  color: #a61d5d; /* צבע טקסט */
-
-  clip-path: path("M100 30 C100 -10, 0 -10, 0 60 C0 120, 100 160, 100 160 C100 160, 200 120, 200 60 C200 -10, 100 -10, 100 30 Z"); /* צורת לב */
-
-  text-align: center; /* טקסט באמצע */
-  font-size: 14px;
-}
-
-/* אפקט קטן כשנכנסים ללב */
-.heart-input:focus {
-  box-shadow: 0 0 10px rgba(214, 51, 108, 0.4); /* זוהר ורוד */
-  transform: scale(1.03); /* הגדלה קטנה */
-  transition: 0.2s;
-}
-
-.heart-submit {
-  width: 70px; /* קצת יותר גדול */
-  height: 65px;
-
-  border: none;
-  cursor: pointer;
-
-  background: #d6336c; /* ורוד כהה יותר */
-  color: white;
-  font-size: 22px;
-
-  clip-path: path("M30 10 C30 -5, 0 -5, 0 20 C0 40, 30 55, 30 55 C30 55, 60 40, 60 20 C60 -5, 30 -5, 30 10 Z");
+/* מודאל - תיקנתי כפילויות */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.4);
 
   display: flex;
-  align-items: center;
   justify-content: center;
-
-  margin: 20px auto; /* זה מה שממרכז אותו! */
-
-  transition: 0.2s;
+  align-items: center;
 }
 
-/* ריחוף */
-.heart-submit:hover {
-  transform: scale(1.1);
-  background: #a61d5d; /* כהה יותר בריחוף */
+/* תוכן המודל */
+.modal-content {
+  background-color: #fff0f6;
+  padding: 30px;
+  border-radius: 20px;
+  min-width: 300px;
+
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 
-/* לחיצה */
-.heart-submit:active {
-  transform: scale(1.3);
+/* כותרת מודאל */
+.modal-content h3 {
+  color: #d6336c;
+  font-family: 'Arial Black', Gadget, sans-serif;
+  text-align: center;
 }
 
-.edit-btn {
-  font-size: 16px; 
-  padding: 5px 8px; 
-  
+/* כפתורים במודל */
+.modal-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+/* כפתור שמירה */
+.save-btn {
+  background-color: #d6336c;
+  color: white;
+  padding: 8px 16px;
   border: none;
-  background: #ffe6f0; /* רקע ורוד  */
-  border-radius: 10px; /* פינות מעוגלות */
-  
+  border-radius: 8px;
+  font-weight: bold;
   cursor: pointer;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
-
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  margin-left: 8px; /* רווח קטן מהאייקון ליד */
 }
 
-/* ריחוף */
-.edit-btn:hover {
-  transform: translateY(-2px) scale(1.05);
-  background: #ffd6e7;
-  box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+.save-btn:hover {
+  background-color: #e74a9b;
 }
 
-/* לחיצה */
-.edit-btn:active {
-  transform: scale(1.2);
-  background: #ffb3cc;
+/* כפתור ביטול */
+.cancel-btn {
+  background-color: #ccc;
+  color: #333;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* כפתור ADD TASK */
+.add-task-btn {
+  display: block;
+  margin: 15px auto;
+  background: #d6336c;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 25px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.add-task-btn:hover {
+  background: #a61d5d;
+}
+
+
+.full-page {
+  width: 100%;
+  padding: 10px;
+}
+
+input[type="text"] {
+  width: 100%;
+  max-width: 400px;
+  margin: 10px auto;
+  display: block;
 }
 
